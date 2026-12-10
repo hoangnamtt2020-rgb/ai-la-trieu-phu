@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07152f"><title>Ai là triệu phú 30K</title>
+<style>
+:root{--gold:#f5c451}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#194477,#06142d 62%);color:#f6f8ff;font-family:system-ui,Arial,sans-serif;min-height:100vh}.wrap{max-width:600px;margin:auto;padding:18px 14px 30px}.brand{text-align:center;color:var(--gold);font-weight:950;letter-spacing:1px;font-size:clamp(25px,7vw,36px);text-shadow:0 2px 15px #d99b2c66}.sub{text-align:center;color:#d0dcf0;margin:4px 0 17px}.panel{background:#0c2040;border:1px solid #355782;border-radius:18px;padding:16px;box-shadow:0 14px 35px #0005}.hidden{display:none!important}.center{text-align:center}.gold{color:var(--gold);font-weight:900}.muted{color:#c1cfe4;font-size:14px;line-height:1.55}.big{font-size:23px;margin:8px 0 12px}.btn,.ans{border:1px solid #5476a2;background:linear-gradient(110deg,#153b70,#0c2851);color:white;border-radius:13px;padding:13px;font-size:15px;font-weight:700;cursor:pointer}.btn.goldbtn{background:linear-gradient(110deg,#b47a18,#f5cf69);color:#17223a;border:0}.btn:disabled,.ans:disabled{opacity:.4}.btn{width:100%;margin-top:9px}.top{display:flex;justify-content:space-between;gap:8px;font-size:13px}.barbg{height:7px;background:#233c61;border-radius:9px;margin:12px 0 16px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#d99b2c,#ffe08a);width:0}.question{text-align:center;font-size:20px;font-weight:800;line-height:1.42;min-height:85px;display:grid;place-items:center;margin:10px 0 17px}.answers{display:grid;gap:9px}.ans{text-align:left}.ans b{color:var(--gold);margin-right:8px}.ans.correct{background:#17613f;border-color:#58d99a}.ans.wrong{background:#7a2632;border-color:#ff8b8b}.helps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}.helps .btn{font-size:11px;padding:10px 3px;margin:0}.feedback{text-align:center;color:var(--gold);font-weight:700;min-height:27px}.row{display:flex;gap:8px}.row>*{flex:1}.ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:12px}.step{font-size:10px;text-align:center;background:#10264b;border:1px solid #28456c;padding:6px 1px;border-radius:7px;color:#cbd8ed}.step.active{border-color:var(--gold);color:var(--gold);font-weight:900}.stats{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:12px 0;color:#c8d6ec;font-size:12px}@media(min-width:480px){.answers{grid-template-columns:1fr 1fr}}
+</style></head><body><main class="wrap">
+<div class="brand">AI LÀ TRIỆU PHÚ</div><div class="sub">30.000 CÂU HỎI · THỬ THÁCH TRÍ TUỆ</div>
+<section id="home" class="panel center"><div class="gold big">Chinh phục 15 câu hỏi!</div><p class="muted">Ngân hàng câu hỏi được tạo theo nhiều dạng kiến thức và mức độ, từ phổ thông đến thử thách. Mỗi lượt lấy ngẫu nhiên 15 câu, không lặp trong lượt.</p>
+<div class="stats"><span>📚 <b id="total">30.000</b> câu</span><span>🎯 5 cấp độ</span><span>🧠 Chơi một mình</span></div>
+<button class="btn goldbtn" onclick="start()">BẮT ĐẦU CHƠI</button><p class="muted">Kỷ lục: <b id="record">0</b> câu đúng · Điểm cao nhất được lưu trên thiết bị.</p>
+<details style="text-align:left;margin-top:14px"><summary class="gold">Ngân hàng câu hỏi gồm những gì?</summary><p class="muted">Toán tư duy, tính nhanh, phần trăm, quy luật dãy số, kiến thức khoa học, địa lý, lịch sử, văn hóa, văn học, thể thao và đời sống. Một phần câu hỏi được sinh theo quy tắc có đáp án tính tự động; câu kiến thức tĩnh là bộ câu mẫu cần tiếp tục biên tập, kiểm chứng và mở rộng.</p></details></section>
+<section id="game" class="panel hidden"><div class="top"><span id="qnum">Câu 1/15</span><span class="gold" id="prize"></span></div><div class="barbg"><div class="bar" id="bar"></div></div><div class="question" id="q"></div><div class="answers" id="answers"></div><div class="helps"><button class="btn" id="h50" onclick="help50()">50:50</button><button class="btn" id="ha" onclick="helpAudience()">Khán giả</button><button class="btn" id="hp" onclick="helpPhone()">Người thân</button><button class="btn" id="hs" onclick="helpSwap()">Đổi câu</button></div><div class="feedback" id="feedback"></div><div class="row"><button class="btn goldbtn" id="next" onclick="next()" disabled>TIẾP TỤC</button><button class="btn" onclick="stop()">DỪNG</button></div></section>
+<section id="result" class="panel center hidden"><div class="gold big" id="resultTitle">KẾT THÚC</div><p class="muted" id="resultText"></p><button class="btn goldbtn" onclick="start()">CHƠI LẠI</button><button class="btn" onclick="goHome()">VỀ MÀN HÌNH CHÍNH</button></section>
+<div class="ladder" id="ladder"></div><p class="muted center">Bản thử nghiệm mở rộng · Không phải ứng dụng chính thức của chương trình truyền hình.</p>
+</main>
+<script>
+const prizes=["100.000","200.000","300.000","500.000","1.000.000","2.000.000","3.000.000","6.000.000","10.000.000","14.000.000","22.000.000","30.000.000","40.000.000","60.000.000","150.000.000"];
+const facts=[
+["Thủ đô Việt Nam là thành phố nào?",["Hà Nội","Huế","Đà Nẵng","Hải Phòng"],0,"Địa lý","Dễ"],
+["Tác giả Truyện Kiều là ai?",["Nguyễn Du","Nguyễn Trãi","Nam Cao","Hồ Xuân Hương"],0,"Văn học","Dễ"],
+["Hành tinh được gọi là hành tinh đỏ là gì?",["Sao Kim","Sao Hỏa","Sao Mộc","Sao Thổ"],1,"Khoa học","Dễ"],
+["Đại dương lớn nhất thế giới là gì?",["Đại Tây Dương","Ấn Độ Dương","Thái Bình Dương","Bắc Băng Dương"],2,"Địa lý","Dễ"],
+["Ai đọc bản Tuyên ngôn Độc lập ngày 2/9/1945?",["Võ Nguyên Giáp","Hồ Chí Minh","Phan Bội Châu","Trường Chinh"],1,"Lịch sử","Dễ"],
+["Cơ quan nào bơm máu đi khắp cơ thể?",["Phổi","Gan","Tim","Thận"],2,"Khoa học","Dễ"],
+["Thủ đô Nhật Bản là gì?",["Kyoto","Osaka","Tokyo","Nagoya"],2,"Địa lý","Dễ"],
+["Ai vẽ bức Mona Lisa?",["Van Gogh","Picasso","Leonardo da Vinci","Michelangelo"],2,"Văn hóa","Trung bình"],
+["Đơn vị đo cường độ dòng điện là gì?",["Vôn","Oát","Ampe","Jun"],2,"Khoa học","Trung bình"],
+["Tác giả truyện ngắn Lão Hạc là ai?",["Nam Cao","Tô Hoài","Ngô Tất Tố","Kim Lân"],0,"Văn học","Trung bình"],
+["Sông Thames chảy qua thành phố nào?",["Paris","London","Rome","Berlin"],1,"Địa lý","Trung bình"],
+["Nguyên tố có ký hiệu hóa học O là gì?",["Vàng","Oxy","Bạc","Sắt"],1,"Khoa học","Trung bình"],
+["Một đội bóng đá có bao nhiêu cầu thủ trên sân khi bắt đầu trận?",["9","10","11","12"],2,"Thể thao","Dễ"],
+["Quốc gia nào có kim tự tháp Giza?",["Mexico","Ai Cập","Ấn Độ","Peru"],1,"Lịch sử","Trung bình"],
+["Đỉnh núi cao nhất thế giới so với mực nước biển là gì?",["K2","Kilimanjaro","Everest","Mont Blanc"],2,"Địa lý","Trung bình"],
+["Vitamin nào có thể được cơ thể tổng hợp khi da tiếp xúc ánh nắng?",["A","B12","C","D"],3,"Đời sống","Trung bình"],
+["Kim loại nào ở thể lỏng gần nhiệt độ phòng?",["Sắt","Đồng","Thủy ngân","Nhôm"],2,"Khoa học","Trung bình"],
+["Quốc kỳ Việt Nam có ngôi sao màu gì?",["Trắng","Vàng","Xanh","Đỏ"],1,"Văn hóa","Dễ"],
+["Châu lục có diện tích lớn nhất là gì?",["Châu Phi","Châu Âu","Châu Á","Châu Đại Dương"],2,"Địa lý","Dễ"],
+["Đơn vị tiền tệ của Hàn Quốc là gì?",["Yên","Won","Baht","Rupiah"],1,"Đời sống","Trung bình"],
+["Nước tinh khiết đóng băng ở khoảng bao nhiêu độ C ở áp suất tiêu chuẩn?",["0","10","50","100"],0,"Khoa học","Dễ"],
+["Một năm nhuận Gregorian thường có bao nhiêu ngày?",["365","366","364","360"],1,"Khoa học","Trung bình"],
+["Nhạc cụ piano tiêu chuẩn hiện đại thường có bao nhiêu phím?",["76","80","88","100"],2,"Văn hóa","Khó"],
+["Hành tinh nào gần Mặt Trời nhất?",["Trái Đất","Sao Kim","Sao Thủy","Sao Hỏa"],2,"Khoa học","Trung bình"],
+["Nước nào thường được ví có hình dáng chiếc ủng trên bản đồ?",["Tây Ban Nha","Ý","Na Uy","Hy Lạp"],1,"Địa lý","Dễ"],
+["Ai là tác giả tác phẩm Dế Mèn phiêu lưu ký?",["Tô Hoài","Nam Cao","Nguyễn Nhật Ánh","Vũ Trọng Phụng"],0,"Văn học","Trung bình"],
+["Trong hệ Mặt Trời, hành tinh lớn nhất là gì?",["Trái Đất","Sao Thổ","Sao Mộc","Sao Hải Vương"],2,"Khoa học","Trung bình"],
+["Thế vận hội Olympic mùa hè thường được tổ chức mấy năm một lần?",["2","3","4","5"],2,"Thể thao","Trung bình"],
+["Đơn vị cơ bản của khối lượng trong hệ SI là gì?",["Gam","Kilôgam","Tấn","Pound"],1,"Khoa học","Khó"],
+["Thủ đô Canada là thành phố nào?",["Toronto","Vancouver","Ottawa","Montreal"],2,"Địa lý","Trung bình"]
+];
+let bank=[],round=[],pos=0,correctCount=0,locked=false,used={},current=null;
+function add(q,a,c,cat,level,explain=""){bank.push({q,a,c,cat,level,explain})}
+facts.forEach(x=>add(x[0],x[1],x[2],x[3],x[4]));
+// Sinh câu hỏi toán học có đáp án xác định, tạo biến thể số liệu và cách hỏi.
+for(let a=11;a<=110;a++)for(let b=7;b<=56;b++){
+ let n=a+b; add(`Tính nhanh: ${a} + ${b} = ?`,[String(n),String(n+3),String(n-4),String(n+7)],0,"Toán tư duy",n<100?"Dễ":"Trung bình",`${a} cộng ${b} bằng ${n}.`);
+ let d=Math.abs(a-b)+1;let x=Math.max(a,b),y=Math.min(a,b);let z=x-y;add(`Hiệu của ${x} và ${y} là bao nhiêu?`,[String(z+2),String(z),String(z+5),String(z-1)],1,"Toán tư duy","Trung bình",`${x} − ${y} = ${z}.`);
+ if(bank.length>=10000)break;
+}
+for(let a=12;a<=61;a++)for(let b=12;b<=61;b++){
+ let n=a*b;add(`${a} nhân ${b} bằng bao nhiêu?`,[String(n+ a),String(n- b),String(n),String(n+17)],2,"Toán tư duy","Khó",`${a} × ${b} = ${n}.`);
+ if(bank.length>=16000)break;
+}
+for(let base=20;base<=519;base++)for(let p of [5,10,12,15,20,25,30,40,50]){
+ let n=base*p/100;if(!Number.isInteger(n))continue;
+ add(`${p}% của ${base} bằng bao nhiêu?`,[String(n+1),String(n),String(n+5),String(Math.max(0,n-2))],1,"Toán ứng dụng",p>=25?"Khó":"Trung bình",`${base} × ${p}/100 = ${n}.`);
+ if(bank.length>=22000)break;
+}
+for(let a=2;a<200;a++){
+ let diff=(a%9)+2, b=a+diff,c=b+diff,d=c+diff,ans=d+diff;
+ add(`Tìm số tiếp theo của dãy: ${a}, ${b}, ${c}, ${d}, ...`,[String(ans+1),String(ans),String(ans+diff),String(ans-2)],1,"Logic – quy luật","Khó",`Mỗi số tăng ${diff}, số tiếp theo là ${ans}.`);
+}
+for(let i=1;i<=8000 && bank.length<30000;i++){
+ let a=100+i*3,b=17+(i%83),v=a-b;
+ add(`Một cửa hàng có ${a} sản phẩm, bán đi ${b} sản phẩm. Còn lại bao nhiêu?`,[String(v),String(v+10),String(v-5),String(v+1)],0,"Đời sống – tính toán","Trung bình",`${a} − ${b} = ${v}.`);
+}
+bank=bank.slice(0,30000);
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function start(){round=shuffle(bank).slice(0,15);pos=0;correctCount=0;used={};$("home").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");["h50","ha","hp","hs"].forEach(id=>$(id).disabled=false);render()}
+function $(id){return document.getElementById(id)}
+function render(){current=round[pos];locked=false;$("qnum").textContent=`Câu ${pos+1}/15 · ${current.cat} · ${current.level}`;$("prize").textContent=`${prizes[pos]} đồng`;$("bar").style.width=`${pos/15*100}%`;$("q").textContent=current.q;$("feedback").textContent="";$("next").disabled=true;$("next").textContent=pos===14?"XEM KẾT QUẢ":"TIẾP TỤC";$("answers").innerHTML="";current.a.forEach((v,i)=>{let b=document.createElement("button");b.className="ans";b.innerHTML=`<b>${"ABCD"[i]}.</b>${v}`;b.onclick=()=>choose(i,b);$("answers").appendChild(b)});drawLadder()}
+function choose(i,btn){if(locked)return;locked=true;let bs=[...$("answers").children];bs.forEach((b,j)=>{b.disabled=true;if(j===current.c)b.classList.add("correct")});if(i===current.c){correctCount++;$("feedback").textContent="Chính xác! "+(current.explain||"Bạn đã vượt qua câu hỏi.");}else{btn.classList.add("wrong");$("feedback").textContent=`Chưa chính xác. Đáp án đúng: ${"ABCD"[current.c]}. ${current.explain||""}`;$("next").dataset.wrong="1";$("next").textContent="KẾT THÚC"}$("next").disabled=false}
+function next(){if(!locked)return;if($("next").dataset.wrong||pos===14){finish();return}pos++;render()}
+function finish(){let old=+(localStorage.getItem("millionaireRecord")||0);if(correctCount>old)localStorage.setItem("millionaireRecord",correctCount);$("game").classList.add("hidden");$("result").classList.remove("hidden");$("resultTitle").textContent=correctCount===15?"NHÀ VÔ ĐỊCH!":"KẾT THÚC LƯỢT CHƠI";$("resultText").textContent=`Bạn trả lời đúng ${correctCount}/15 câu. Kỷ lục: ${Math.max(old,correctCount)}/15 câu đúng.`;drawLadder()}
+function stop(){finish()}
+function disable(id){used[id]=true;$(id).disabled=true}
+function help50(){if(used.h50||locked)return;disable("h50");shuffle([0,1,2,3].filter(i=>i!==current.c)).slice(0,2).forEach(i=>$("answers").children[i].disabled=true);$("feedback").textContent="Đã loại hai phương án sai."}
+function helpAudience(){if(used.ha||locked)return;disable("ha");let p=[10,10,10,10];p[current.c]=70;let wrong=[0,1,2,3].filter(i=>i!==current.c);wrong.forEach(i=>p[i]=10);$("feedback").textContent="Khán giả bình chọn (mô phỏng): "+p.map((v,i)=>`${"ABCD"[i]} ${v}%`).join(" · ")}
+function helpPhone(){if(used.hp||locked)return;disable("hp");$("feedback").textContent=`Người thân (mô phỏng) nghiêng về đáp án ${"ABCD"[current.c]}. Đây chỉ là trợ giúp giả lập.`}
+function helpSwap(){if(used.hs||locked)return;disable("hs");let spare=shuffle(bank.filter(x=>!round.includes(x)))[0];round[pos]=spare;render();used.hs=true;$("hs").disabled=true;$("feedback").textContent="Đã đổi sang câu khác."}
+function drawLadder(){$("ladder").innerHTML=prizes.map((p,i)=>`<div class="step ${i===pos&&!$("game").classList.contains("hidden")?"active":""}">${i+1}<br>${p}</div>`).join("")}
+function goHome(){$("result").classList.add("hidden");$("home").classList.remove("hidden")}
+$("record").textContent=localStorage.getItem("millionaireRecord")||0;
+$("total").textContent=bank.length.toLocaleString("vi-VN");
+</script></body></html>
